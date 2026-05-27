@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.so
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Generated reports and cached data
+reports/
+data/
+*.csv
+*.png
+*.pdf
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
