@@ -104,11 +104,15 @@ def is_classroom_template(repo_name: str, forks_count: int) -> bool:
 def extract_exercise_name(repo_name: str) -> str:
     """Extract a normalised exercise name from a classroom repository name.
 
+    Should only be called with repo names that start with ``CLASSROOM_PREFIX``.
+
     Example
     -------
     ``ifi-softwareentwicklung-sose2026-classroom-exercise_03-exercise_03-2``
     → ``exercise_03``
     """
+    if not repo_name.startswith(CLASSROOM_PREFIX):
+        return repo_name
     suffix = repo_name[len(CLASSROOM_PREFIX):]
     # suffix looks like: exercise_03-exercise_03-2
     # The exercise name is the part before the first "-exercise_"
@@ -346,7 +350,8 @@ def plot_commits_per_exercise(stats: pd.DataFrame) -> None:
 
     fig, ax = plt.subplots(figsize=(10, 5))
     exercises = sorted(submitted["exercise"].unique())
-    data = [submitted.loc[submitted["exercise"] == ex, "n_commits"].values for ex in exercises]
+    grouped = submitted.groupby("exercise")["n_commits"].apply(list)
+    data = [grouped.get(ex, []) for ex in exercises]
     ax.boxplot(data, labels=exercises, patch_artist=True)
     ax.set_ylabel("Number of commits")
     ax.set_title("Commit count distribution per exercise (submitted repos only)")
